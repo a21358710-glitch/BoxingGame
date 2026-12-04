@@ -1,22 +1,25 @@
 name: Request Unity Activation File
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: {}
 
 jobs:
-  requestManualActivation:
+  activation:
     name: Request manual activation file
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Request manual activation file
         id: getManualLicenseFile
-        uses: game-ci/unity-request-manual-activation-file@v2
+        uses: game-ci/unity-request-activation-file@v2
         with:
           unityVersion: 6000.0.27f1
 
       - name: Expose as artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Unity_v6000.0.27f1.alf
+          name: manual-activation-file
           path: ${{ steps.getManualLicenseFile.outputs.filePath }}
           retention-days: 7
